@@ -9,15 +9,16 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
       - name: Download sherpa-onnx AAR
         run: |
           mkdir -p app/libs
-          curl -fL -o app/libs/sherpa-onnx.aar https://huggingface.co/csukuangfj2/sherpa-onnx-libs/resolve/main/android/aar/sherpa-onnx-1.12.29.aar
+          curl -fL -o app/libs/sherpa-onnx.aar https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.29/sherpa-onnx-1.12.29.aar
       - name: Build Debug APK
-        run: |
-          chmod +x gradlew || gradle wrapper
-          ./gradlew assembleDebug
-      - name: Upload APK Artifact
+        run: gradle assembleDebug
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: tts-reader-apk
