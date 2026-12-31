@@ -9,9 +9,17 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: chmod +x gradlew || gradle wrapper
-      - run: ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+      - name: Download sherpa-onnx AAR
+        run: |
+          mkdir -p tts-reader/app/libs
+          curl -L -o tts-reader/app/libs/sherpa-onnx.aar https://huggingface.co/csukuangfj2/sherpa-onnx-libs/resolve/main/android/aar/sherpa-onnx-1.12.29.aar
+      - name: Build Debug APK
+        run: |
+          cd tts-reader
+          chmod +x gradlew || gradle wrapper
+          ./gradlew assembleDebug
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
         with:
           name: tts-reader-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: tts-reader/app/build/outputs/apk/debug/*.apk
